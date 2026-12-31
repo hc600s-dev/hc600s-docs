@@ -1,0 +1,21 @@
+name: release-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch release hygiene checker
+        run: curl -fsSL -o /tmp/check-release.py https://raw.githubusercontent.com/hc600s-dev/hc600s-tools/main/check-release.py
+      - name: Check repository
+        run: python3 /tmp/check-release.py --kind docs .

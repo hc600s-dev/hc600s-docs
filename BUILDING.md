@@ -1,8 +1,13 @@
-# Building LineageOS 18.1 for HC600S
+# Building LineageOS 18.1 for HC600S (SP-HC600S)
 
 Target: **LineageOS 18.1** (`lineage-18.1`, Android 11 / SDK 30), keeping the
 stock `vendor_a` partition, building `boot` (recovery-as-boot) + `system` +
 `product` + `system_ext`, packed into a sparse `super` image.
+
+Naming note: the device reports `HC600S`; Sunpn (讯鹏科技) lists the same
+4.0-inch MT6762 family as `SP-HC600S`. See `DEVICE-IDENTITY.md`. Tested
+scope and open items are in `TEST-MATRIX.md`. The result is an unofficial
+build with **no OTA support** (see `FLASHING.md`).
 
 You need three public repositories:
 

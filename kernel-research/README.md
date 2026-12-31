@@ -21,10 +21,10 @@
 - Web 搜索：`HC600S` / `lentek` / `k61v1.64.bsp` / `alps-mp-r0.mp1-V8.87` / `k62v1_64_bsp kernel` 等
 - GitHub repo 搜索：`HC600S`=0、`lentek mt6765`=0、`k62v1_64_bsp kernel`=1（无关 dump）
 - Sourcegraph 全局代码搜索：`HSD3_97IPS`、`JD9161_BOE_IPS_3_97`、`cw_scannerctrl`、`lentek.r0mp1` 均 **0 命中**
-- 厂商官网：HC600S 是 **深圳市信联智能识别技术有限公司（信联智能）** 的产品（`hcpda.cn`，产品页 `/shows/7/22.html`，联系页 `/lists/5.html`）；官网没有找到 GPL/源码下载入口，公开资料只有 SDK / 规格书
+- 公开产品资料：型号名 **HC600S** 见于 **深圳市信联智能识别技术有限公司（Xlioniote / 信联智能）** 产品页（`https://hcpda.cn/shows/9/23.html`，联系页 `/lists/5.html`）；同一 4.0 寸 MT6762 规格族也以 **SP-HC600S** 出现在 **深圳市讯鹏科技有限公司（Sunpn / 讯鹏科技）** 的选型手册与规格书（`sunpn.cn`）。本机 `ro.product.model=HC600S`，2023-07 stock 固件与 2023-V1 SP-HC600S 规格书更接近（见 `DEVICE-IDENTITY.md`）。两家公司之间的代工/渠道/授权关系未见公开说明，本项目不作断言。两个官网均未找到 GPL/源码下载入口，公开资料只有 SDK / 规格书
 - 同 BSP 的公开线索：`alps-mp-r0.mp1-V8.87_even...k61v1.64.bsp_P2` 出现在 Unihertz 设备上；`lentek` 只查到老平板（egopad ES10，Android 10，q0.mp1）；都不是 HC600S 源码
 
-结论：**精确源码只能向设备厂（信联智能）按 GPLv2 索取**；同时可以拿同 BSP 的公开 MT6765 Android 11 4.19.127 源做“近似源码”路线，但会缺 HC600S 的板级定制驱动（见 §4）。
+结论：**精确源码只能向设备/固件提供方按 GPLv2 索取**（购买渠道、HC600S 产品页所示公司或 SP-HC600S 目录所示公司均可先联系；关系未确认）；同时可以拿同 BSP 的公开 MT6765 Android 11 4.19.127 源做“近似源码”路线，但会缺 HC600S 的板级定制驱动（见 §4）。
 
 ## 3. 公开的近似源码候选（4.19.127，已核对部分文件）
 
@@ -54,7 +54,7 @@
 ## 5. 建议的下一步
 
 ### A. 先向厂商索取精确 GPL 源码（首选）
-向 **深圳市信联智能识别技术有限公司（信联智能）** 官方渠道（`https://hcpda.cn/lists/5.html` 联系页 / 阿里店铺 `hcpda.en.alibaba.com`）提交 GPLv2 源码请求，附上：
+向你取得设备/固件的供应商，或公开产品页所示公司（Xlioniote 联系页 `https://hcpda.cn/lists/5.html` / 阿里店铺 `hcpda.en.alibaba.com`；Sunpn 联系页 `https://www.sunpn.cn/contact`）提交 GPLv2 源码请求，附上：
 - 设备型号：HC600S
 - 版本串：`alps-mp-r0.mp1-V8.87_lentek.r0mp1.k61v1.64.bsp_P1`
 - 内核：`Linux 4.19.127 #17 SMP PREEMPT Thu Jul 20 18:42:13 CST 2023 aarch64`，Android 11 / SDK 30

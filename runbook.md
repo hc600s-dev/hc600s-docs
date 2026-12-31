@@ -95,7 +95,7 @@ cd ~/hc600s/dump/ramdisk && cpio -idmu --no-absolute-filenames < ../ramdisk.cpio
 #    详见 device-tree-skeleton/SKELETON-NOTES.md；输出在 ~/hc600s/device_tree_out
 ```
 
-> 网络备忘：WSL 直连 `github.com`/`pypi.org` 返回 200；`172.19.144.1:7897` 代理在 WSL 内不通（Windows 侧 `127.0.0.1:7897` 正常）。
+> 网络备忘：WSL 直连 `github.com`/`pypi.org` 返回 200；`<WSL_HOST_IP>:7897` 代理在 WSL 内不通（Windows 侧 `127.0.0.1:7897` 正常）。
 
 ---
 
@@ -252,7 +252,7 @@ BOARD_USES_METADATA_PARTITION := true
 - [ ] 核实 `BOARD_USES_RECOVERY_AS_BOOT` 在 LOS 18.1 A/B+VAB 下的行为（开机 + bootloader fastboot 刷 super 已验证；Lineage recovery 内 fastbootd 读不到逻辑分区，未修）；补 Lineage recovery 的 preloader 符号链接逻辑
 - [ ] 补 test/verify 脚本：`fastboot getvar all` 存档、回刷 stock boot_a 脚本（已有手工流程）
 - [x] 查找 `k62v1_64_bsp` 内核源码（2026-12-31）：公开渠道无 HC600S/lentek 精确源码；同 BSP 候选 `oppo-source/android_kernel_oppo_mt6765`（oppo/mt6765_r_11.1.4_a16）和 `JamiKettunen/android_kernel_duoqin_mt6761`（android-11.0）均为 4.19.127 + k62v1_64_bsp defconfig/dts，但缺 HC600S 的 LCM（HSD3_97IPS/JD9161_BOE_IPS_3_97）、扫描头（cw_scannerctrl/iodev）、cm60 相机驱动，且 vendor .ko 受 `CONFIG_MODVERSIONS` 约束；调研详见 `06-projects/hc600s-lineage/kernel-research/README.md`
-- [ ] 向信联智能（hcpda.cn，HC600S 厂商）按 GPLv2 索取精确内核源码；请求模板 `06-projects/hc600s-lineage/kernel-research/gpl-request-template.txt`（**用户 2026-12-31 指示先搁置**）
+- [ ] 向设备/固件提供方（HC600S 产品页见 hcpda.cn；同规格族亦以 SP-HC600S 见于讯鹏科技目录，厂商/渠道关系未确认，见 `DEVICE-IDENTITY.md`）按 GPLv2 索取精确内核源码；请求模板 `06-projects/hc600s-lineage/kernel-research/gpl-request-template.txt`（**用户 2026-12-31 指示先搁置**）
 - [ ] （可选）用 OPPO/Jami 4.19.127 近似源码补驱动做编译/启动试验（需保留 boot_a 回滚，先只刷 boot_a）（已搁置）
 - [ ] 后续 LOS 版本评估已完成（2026-12-31）：推荐顺序 **GSI 冒烟（19.1→20→21→22.2→23.2）→ 源码首选 LOS 20**（有 Redmi 9A MT6765+Android11 vendor+4.19.127 先例）；LOS 19.1 可作踏脚石；LOS 21 需先验证 HWC 2.1/keymaster 4.0；LOS 22/23 仅 GSI 试验（Android 16 需 4.14+ 内核补丁，无内核源码基本不可源码适配）。关键坑：Android 13+ 把 keycode 289–292 占用为 `VIDEO_APP_1..4`，扫描补丁需改映射/拦截；VNDK 30 需 `base-vndk30.diff`+linkerconfig+packages/modules/VNDK 补丁。详见 `06-projects/hc600s-lineage/analysis/phase6-later-los-versions.md`
 - [ ] （若继续）先做 GSI 冒烟测试：选 MisterZtr LineageOS 23.2 GSI（标称支持 Android 11 vendor）/ AndyYan LOS19.1 等，组 super 刷 system，只看开机/显示/触摸/WiFi/音频/相机；失败刷回 `super_new6`
