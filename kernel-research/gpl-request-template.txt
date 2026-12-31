@@ -1,0 +1,23 @@
+主题：HC600S（MT6765 / Android 11）Linux 内核源码 GPLv2 索取
+
+贵司您好：
+
+我方持有贵司 HC600S 工业手持终端（固件版本信息如下）：
+- 型号：HC600S
+- 版本串：alps-mp-r0.mp1-V8.87_lentek.r0mp1.k61v1.64.bsp_P1
+- Android 版本：11（SDK 30）
+- 内核：Linux 4.19.127 #17 SMP PREEMPT Thu Jul 20 18:42:13 CST 2023 aarch64
+- 平台：MT6765（ro.board.platform=mt6765，CONFIG_ARCH_MTK_PROJECT=k62v1_64_bsp）
+
+Linux 内核以 GNU GPLv2 许可发布。作为该设备的接收者，请贵司提供与上述出货固件完全对应的完整内核源码（或告知公开下载地址），包括但不限于：
+1. 内核源码树（对应 alps-mp-r0.mp1 / 4.19.127 / Android 11，及所用 Defconfig、Kconfig、Makefile）；
+2. arch/arm64/configs/k62v1_64_bsp_defconfig 与 arch/arm64/boot/dts/mediatek/ 下对应 k62v1_64_bsp 的设备树/overlay；
+3. drivers/misc/mediatek/lcm/ 下的 HSD3_97IPS、JD9161_BOE_IPS_3_97 面板驱动；
+4. cw_scannerctrl（mediatek,mt6763-cw_scannerctrl）及 /dev/iodev 扫描头相关驱动；
+5. 摄像头驱动 gc5035_mipi_raw、gc8034_mipi_raw、cm60_mipi_raw；
+6. 对应的编译脚本/工具链说明（本机内核由 Android clang 11.0.1 (r383902) + LLD 11.0.1 编译）。
+
+如需我提供设备序列号/购买凭证或签署相关接收确认，请告知。感谢配合。
+
+联系人：
+日期：2026-12-31

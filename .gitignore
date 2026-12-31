@@ -1,0 +1,11 @@
+*.apk
+*.so
+*.img
+*.bin
+*.zip
+*.tar.gz
+*.log
+logs/
+backups/
+.DS_Store
+Thumbs.db
